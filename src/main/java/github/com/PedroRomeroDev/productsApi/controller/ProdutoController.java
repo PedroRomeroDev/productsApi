@@ -2,10 +2,7 @@ package github.com.PedroRomeroDev.productsApi.controller;
 
 import github.com.PedroRomeroDev.productsApi.model.Produto;
 import github.com.PedroRomeroDev.productsApi.repository.ProdutoRepository;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.UUID;
 
@@ -21,10 +18,14 @@ public class ProdutoController {
 
     @PostMapping
     public Produto salvar (@RequestBody Produto produto) {
-        System.out.println("Produto Recebido: " + produto.toString());
         // Antes do Salvamento, Gera Automaticamente um ID Unico
         produto.setId(UUID.randomUUID().toString());
         produtoRepository.save(produto);
         return produto;
+    }
+
+    @GetMapping("/{id}")
+    public Produto consultarProdutoId (@PathVariable String id){
+        return produtoRepository.findById(id).orElse(null);
     }
 }
